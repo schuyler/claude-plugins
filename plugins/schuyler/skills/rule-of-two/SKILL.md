@@ -159,8 +159,12 @@ that defers to the user is satisfied by them, not in conflict with them.*
      consequence, and a rough fix size (one line / small / new
      mechanism). Edge cases never fail the gate; the main agent
      triages them.
-   Reviewers report everything they notice: scope limits what can fail
-   a gate, never what gets reported. Severity describes what is, not
+   Reviewers report everything they notice, except items the brief
+   lists as already triaged, unless the text they concern has changed
+   since: scope limits what can fail a gate, never what gets reported.
+   *A disposition is a decision already made with the whole task in
+   view; re-reporting it makes the next triage remake it, and that
+   repetition is most of a later round's noise.* Severity describes what is, not
    what would be if: a finding needs both a reachable input and a
    requirement it breaks. Reachable but outside the requirements is an
    edge case; neither is upstream concerns or dropped. Never declare a
@@ -193,12 +197,32 @@ that defers to the user is satisfied by them, not in conflict with them.*
      gate nor gets dropped. Any other edge case whose fix would add
      mechanism or a test no requirement asks for is logged as a
      proposed requirement (rule 7).
-   - Record every disposition (fixed / deferred / dropped / reclassified,
-     with a one-line reason) for the acceptance report.
+   - Cosmetic findings are not fixed during the loop. Collect them,
+     deduplicated across rounds, into one list for the acceptance
+     report; the user picks any to fix, and those fixes are reviewed
+     like any other. *Every fix is new surface for the next round, and
+     a cosmetic fix buys nothing a gate needs.*
+   - Record every disposition (fixed / deferred / dropped / reclassified
+     / kept as written — a finding triage rejected, the work stays as
+     it is / batched cosmetic, with a one-line reason) for the
+     acceptance report.
 
    Any critical/important that survives triage fails the
    gate and starts a fix → re-review → re-gate loop, where the re-review
-   reads the whole revised work, not just the fix. A fix tranche names
+   reads the whole revised work, not just the fix. The re-review brief
+   lists the *change set* — all text changed since the phase's first
+   review, each entry tagged with the tranche that changed it, plus the
+   classes of findings that failed earlier rounds — and the triaged
+   items with the round of each disposition. It carries this
+   **re-review gate rule** verbatim next to the severity definitions:
+   - A finding on the change set, caused by it, or an instance of a
+     failed class gates as usual. A brief with no change set means
+     everything is in it.
+   - Any other finding keeps its rating, is marked *unchanged text*,
+     and fails the gate only if critical; triage treats the rest as
+     edge cases.
+
+   A fix tranche names
    the finding's structural class and fixes every instance on paths the
    approved requirements cover; the reviewer's count is a lower bound.
    Instances outside that scope go on the Deferred list. Widening a fix
@@ -216,8 +240,10 @@ that defers to the user is satisfied by them, not in conflict with them.*
    the user gates directly (rule 1). *Why a loop and not a one-time check:
    independence is the mechanism — a fresh reviewer lacks the author's
    sunk-cost bias and tunnel vision — and clearing the errors already
-   found frees the next reviewer's finite attention to catch the ones the
-   last pass missed. That holds only while fixes stay in scope: every
+   found frees the next reviewer's finite attention to check what the
+   fixes touched. Text outside the change set has had a full review;
+   re-gating on whatever a fresh read finds there makes the loop chase
+   the reviewer's attention instead of the fix. That holds only while fixes stay in scope: every
    addition is new surface for the next reviewer, and a thorough
    reviewer always finds a reachable failure in I/O code. Never skip re-review because a fix "seemed
    mechanical." A loop that won't converge usually means the problem is
@@ -236,8 +262,9 @@ that defers to the user is satisfied by them, not in conflict with them.*
    5. Documentation → review → gate
    6. Final test verification
    7. Acceptance check (the user approves before merge, verified
-      against the approved requirements, with the triage dispositions
-      and the Deferred list, including proposed requirements)
+      against the approved requirements, with the triage dispositions,
+      the cosmetic list, and the Deferred list, including proposed
+      requirements)
 
    Every phase or gate may also produce **Deferred** items: input,
    consequence, and why it was deferred. They live in the design doc
@@ -260,9 +287,9 @@ that defers to the user is satisfied by them, not in conflict with them.*
    outcome applies rule 1's delete-the-mechanism test now, while the
    context is fresh.*
 
-   Each "gate" is a pass/fail decision. If the review finds no
-   critical/important issues, the gate passes and the next phase begins.
-   If the review finds critical/important issues, the gate fails and a
+   Each "gate" is a pass/fail decision. If no finding fails the gate
+   (rule 4), the gate passes and the next phase begins. Otherwise the
+   gate fails and a
    new tranche of tasks is created for the fix-review-gate loop: fix
    the findings, re-review, re-gate. If the loop fails twice, stop,
    meta-review (rule 4), and surface the diagnosis to the user.
