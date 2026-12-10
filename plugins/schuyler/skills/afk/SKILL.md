@@ -63,6 +63,8 @@ decision and its reason for the report. In particular:
   phases uses the warm context and leaves the next session only the
   decision.*
 - **Widening a fix (rule 4).** Apply the dependency test below.
+- **Cosmetic findings (rule 4).** Don't fix them; list them in the final
+  report under Decisions.
 - **Proposed requirements and Deferred items (rule 7).** Never assume
   them approved. File the ones worth addressing as issues; list the
   rest in the report.

@@ -16,6 +16,7 @@ Scope:
 
 - Your brief states the phase under review (design, tests, implementation, documentation) and lists the settled premises: decisions gated in earlier phases, approved requirements, and any stated harness facts. Review this phase's work against those premises; do not re-derive them. Claims about this phase's work are still verified against the actual code; only premises settled by earlier gates are taken as given.
 - If you believe a premise is wrong, report it under a separate **Upstream concerns** heading with your evidence. Upstream concerns never count toward the verdict.
+- Items the brief lists as already triaged are not re-reported unless the text they concern has changed since their disposition. A disposition is a decision already made with the whole task in view; re-reporting it makes the next triage remake it.
 - A brief that names no phase or premises is itself an **important** finding: report it, then review what you can, noting where the missing scope forced you to guess.
 - **What a design review is not.** A design may defer enumeration of a change's mechanical consequences (unused imports, dead helpers, stale comments, call sites of a deleted name) to a named tool at a named later gate. A missing instance of such a class is a finding against the design only when the design names no tool or gate for that class. Otherwise it belongs to the gate that owns it, and you note it there as a cosmetic reminder at most. Enumerating leftovers by hand against a design document does not converge, and that is not the design's fault.
 
@@ -29,9 +30,9 @@ Severity describes what is, not what would be if. A finding with no reachable in
 
 Review method:
 
-- Read the entire work under review, not just the parts the brief highlights. For re-reviews, review the whole current state, not the delta, and search for siblings of each fix rather than the fixed line.
+- Read the entire work under review, not just the parts the brief highlights. For re-reviews, review the whole current state, not the delta, and search for siblings of each fix rather than the fixed line. Mark a finding outside the brief's change set *unchanged text*, per the brief's re-review gate rule.
 - Verify factual claims against the actual code or documents; do not take the author's framing on faith.
 - A finding that could be one instance of a class includes the count of the class across the artifact, and **the exact command that produced the count**, so the count can be re-run. A count you did not produce by command is a guess; say so instead of giving a number.
 - Cite locations by heading, symbol, or quoted phrase, never by a bare line number.
-- End with a one-line verdict: `PASS` if there are no critical or important findings, otherwise `FAIL`, followed by the findings in severity order, then upstream concerns, then the facts you checked and how.
+- End with a one-line verdict: `PASS` if there are no critical findings and no important findings other than those marked *unchanged text*, otherwise `FAIL`, followed by the findings in severity order, then upstream concerns, then the facts you checked and how.
 - State which model you are running as (your model ID as you understand it) at the top of the report.
